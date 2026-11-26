@@ -1,0 +1,20 @@
+{
+  "name": "com.tomasgut.customui",
+  "version": "1.6.0",
+  "displayName": "Custom UI",
+  "description": "Custom extension/rework of Unity UI package.",
+  "unity": "6000.6",
+  "unityRelease": "0f1",
+  "documentationUrl": "https://gitlab.com/tomasgut/customui/-/blob/main/README.md",
+  "changelogUrl": "https://gitlab.com/tomasgut/customui/-/blob/main/CHANGELOG.md",
+  "licensesUrl": "https://gitlab.com/tomasgut/customui/-/blob/main/LICENSE.md",
+  "dependencies": {
+    "com.unity.ugui": "2.6.0"
+  },
+  "keywords": ["ui"],
+  "author": {
+    "name": "Tomas Gut",
+    "email": "tomas.j.gut@gmail.com",
+    "url": "https://tomasgut.com"
+  }
+}
