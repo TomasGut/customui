@@ -190,9 +190,11 @@ namespace CustomUI.Components
         // lets whatever parent layout is in charge decide. Override in a derived class to opt in.
 
         public virtual float minWidth => -1;
+        public virtual float maxWidth => LayoutUtility.DefaultMaxSize;
         public virtual float preferredWidth => -1;
         public virtual float flexibleWidth => -1;
         public virtual float minHeight => -1;
+        public virtual float maxHeight => LayoutUtility.DefaultMaxSize;
         public virtual float preferredHeight => -1;
         public virtual float flexibleHeight => -1;
         public virtual int layoutPriority => -1;
