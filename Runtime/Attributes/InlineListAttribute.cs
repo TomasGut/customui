@@ -11,25 +11,25 @@ namespace CustomUI.Attributes
     /// Draws a list/array inline at full width with add, remove, reorder, collapse and size field.
     /// Optional element naming, since it can't be stacked with <see cref="NameableElementsAttribute"/>.
     /// </summary>
-    public class InlineListAttribute : PropertyAttribute
+    public class InlineListAttribute : PropertyCollectionAttribute
     {
         public readonly bool nameableElements;
         public readonly string nameProperty;
 
-        public InlineListAttribute() : base(true)
+        public InlineListAttribute()
         {
             this.nameableElements = false;
             this.nameProperty = null;
         }
 
-        public InlineListAttribute(bool nameableElements) : base(true)
+        public InlineListAttribute(bool nameableElements)
         {
             this.nameableElements = nameableElements;
             this.nameProperty = null;
         }
 
         // Explicit property name, implies naming
-        public InlineListAttribute(string nameProperty) : base(true)
+        public InlineListAttribute(string nameProperty)
         {
             this.nameableElements = true;
             this.nameProperty = nameProperty;

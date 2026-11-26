@@ -127,16 +127,6 @@ namespace CustomUI.Components
                 SetDirtyCaching();
             }
         }
-        
-        public virtual float minWidth => -1;
-        public virtual float maxWidth => LayoutUtility.DefaultMaxSize;
-        public virtual float preferredWidth => -1;
-        public virtual float flexibleWidth => -1;
-        public virtual float minHeight => -1;
-        public virtual float maxHeight => LayoutUtility.DefaultMaxSize;
-        public virtual float preferredHeight => -1;
-        public virtual float flexibleHeight => -1;
-        public virtual int layoutPriority => -1;
 
         /// <summary>Raised on every scroll position change, with the normalised position (0-1).</summary>
         public Action<Vector2> onValueChanged;
@@ -613,6 +603,14 @@ namespace CustomUI.Components
         public virtual void CalculateLayoutInputHorizontal() { }
 
         public virtual void CalculateLayoutInputVertical() { }
+
+        public virtual float minWidth => -1;
+        public virtual float preferredWidth => -1;
+        public virtual float flexibleWidth => -1;
+        public virtual float minHeight => -1;
+        public virtual float preferredHeight => -1;
+        public virtual float flexibleHeight => -1;
+        public virtual int layoutPriority => -1;
 
         public virtual void SetLayoutHorizontal()
         {
