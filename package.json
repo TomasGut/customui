@@ -5,16 +5,28 @@
   "description": "Custom extension/rework of Unity UI package.",
   "unity": "6000.0",
   "unityRelease": "0f1",
-  "documentationUrl": "https://gitlab.com/tomasgut/customui/-/blob/main/README.md",
-  "changelogUrl": "https://gitlab.com/tomasgut/customui/-/blob/main/CHANGELOG.md",
-  "licensesUrl": "https://gitlab.com/tomasgut/customui/-/blob/main/LICENSE.md",
+  "documentationUrl": "https://github.com/TomasGut/customui/blob/main/README.md",
+  "changelogUrl": "https://github.com/TomasGut/customui/blob/main/CHANGELOG.md",
+  "licensesUrl": "https://github.com/TomasGut/customui/blob/main/LICENSE.md",
+  "license": "SEE LICENSE IN LICENSE.md",
   "dependencies": {
     "com.unity.ugui": "2.0.0"
   },
   "keywords": ["ui"],
   "author": {
     "name": "Tomas Gut",
-    "email": "tomas.j.gut@gmail.com",
+    "email": "email@tomasgut.com",
     "url": "https://tomasgut.com"
-  }
+  },
+  "repository": { 
+    "type": "git", 
+    "url": "git+https://github.com/TomasGut/customui.git"
+  },
+  "files": [
+    "Editor", "Editor.meta",
+    "Runtime", "Runtime.meta",
+    "CHANGELOG.md", "CHANGELOG.md.meta",
+    "LICENSE.md.meta", "README.md.meta",
+    "package.json.meta"
+  ]
 }

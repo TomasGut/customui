@@ -46,18 +46,17 @@ Rather than replacing Unity's UI entirely, this framework provides drop-in repla
 
 Installing from the registry lets you see every released version in Package Manager, update with one click, and pick the version that matches your Unity version.
 
-1. Add the scoped registry (once per project):
+1. Add the scoped registry (once per project — it also covers any other `com.tomasgut` package):
    - Open **Edit → Project Settings → Package Manager**
    - Under **Scoped Registries**, click **+** and fill in:
-     - **Name:** `Custom UI`
-     - **URL:** `https://gitlab.com/api/v4/projects/79764325/packages/npm/`
+     - **Name:** `Tomas Gut`
+     - **URL:** `https://registry.npmjs.org`
      - **Scope(s):** `com.tomasgut`
-   - Click **Apply**
+   - Click **Save**
 2. Install the package:
    - Open **Window → Package Manager**
-   - Click **+ → Install package by name…**, enter `com.tomasgut.customui` and click **Install**
-   - After installing, the package appears under **My Registries → Custom UI**
-   - You may see `Error searching for packages ... /-/v1/search ... failed` in the Console. This is harmless: GitLab's registry does not support package search, so the package cannot be browsed before it is installed. Installing by name and updating still work
+   - Go to **My Registries → Tomas Gut → Custom UI** and click **Install**
+   - If the package is not listed, click **+ → Install package by name…**, enter `com.tomasgut.customui` and click **Install**
    - On Unity 6.3 and newer, Package Manager may show that the package has **no signature**. This is expected: the package is not signed with a Unity Cloud organization. It is only a warning and does not affect installation or use
 3. Choose a version:
    - Select the package and open the **Version History** tab to install a specific version
@@ -73,8 +72,8 @@ Alternatively, add the registry and package directly to `Packages/manifest.json`
 {
   "scopedRegistries": [
     {
-      "name": "Custom UI",
-      "url": "https://gitlab.com/api/v4/projects/79764325/packages/npm/",
+      "name": "Tomas Gut",
+      "url": "https://registry.npmjs.org",
       "scopes": [ "com.tomasgut" ]
     }
   ],
@@ -88,12 +87,19 @@ Alternatively, add the registry and package directly to `Packages/manifest.json`
 
 Package Manager shows an **Update** button when a newer version is published. Upgrading Unity does **not** switch the package version automatically — pick the matching version from **Version History** yourself.
 
+### Moving from the GitLab registry or GitLab git URL
+
+The package moved from GitLab to GitHub, and GitLab no longer receives new versions. If your project still uses the old setup:
+1. In **Project Settings → Package Manager → Scoped Registries**, remove the registry with the URL `https://gitlab.com/api/v4/projects/79764325/packages/npm/`
+2. If you installed by git URL, remove `com.tomasgut.customui` in Package Manager
+3. Follow the [setup](#setup-recommended-package-registry) steps above
+
 ### Alternative: git URL
 
-If you cannot add a scoped registry, install via **+ → Install package from git URL…**:
-- `https://gitlab.com/tomasgut/customui.git`
+If you cannot add a scoped registry, install via **+ → Install package from git URL…**, with the release tag at the end:
+- `https://github.com/TomasGut/customui.git#1.0.0`
 
-This installs a single fixed commit: Package Manager cannot show other versions or offer updates. To pin a release, append the tag, e.g. `https://gitlab.com/tomasgut/customui.git#1.6.0`.
+This installs a single fixed release: Package Manager cannot show other versions or offer updates. To change version, replace the tag (e.g. `#1.6.0` for Unity 6000.6).
 
 ---
 
