@@ -42,10 +42,64 @@ Rather than replacing Unity's UI entirely, this framework provides drop-in repla
 - Unity UI 2.6.0
 - Unity Animation module (`com.unity.modules.animation`) — required by CustomInteractable's Animation transition. It is included in the default manifest; do not strip it (see [Custom Interactable](#custom-interactable))
 
-### Setup
+### Setup (recommended: package registry)
 
-1. Import the package into your Unity project via git URL 
-   - https://gitlab.com/tomasgut/customui.git
+Installing from the registry lets you see every released version in Package Manager, update with one click, and pick the version that matches your Unity version.
+
+1. Add the scoped registry (once per project — it also covers any other `com.tomasgut` package):
+   - Open **Edit → Project Settings → Package Manager**
+   - Under **Scoped Registries**, click **+** and fill in:
+     - **Name:** `Tomas Gut`
+     - **URL:** `https://registry.npmjs.org`
+     - **Scope(s):** `com.tomasgut`
+   - Click **Save**
+2. Install the package:
+   - Open **Window → Package Manager**
+   - Go to **My Registries → Tomas Gut → Custom UI** and click **Install**
+   - If the package is not listed, click **+ → Install package by name…**, enter `com.tomasgut.customui` and click **Install**
+   - On Unity 6.3 and newer, Package Manager may show that the package has **no signature**. This is expected: the package is not signed with a Unity Cloud organization. It is only a warning and does not affect installation or use
+3. Choose a version:
+   - Select the package and open the **Version History** tab to install a specific version
+
+| Package version | Unity version |
+|---|---|
+| 1.0.x | 6000.0 or higher |
+| 1.6.x | 6000.6 or higher |
+
+Alternatively, add the registry and package directly to `Packages/manifest.json`:
+
+```json
+{
+  "scopedRegistries": [
+    {
+      "name": "Tomas Gut",
+      "url": "https://registry.npmjs.org",
+      "scopes": [ "com.tomasgut" ]
+    }
+  ],
+  "dependencies": {
+    "com.tomasgut.customui": "1.6.0"
+  }
+}
+```
+
+### Updating
+
+Package Manager shows an **Update** button when a newer version is published. Upgrading Unity does **not** switch the package version automatically — pick the matching version from **Version History** yourself.
+
+### Moving from the GitLab registry or GitLab git URL
+
+The package moved from GitLab to GitHub, and GitLab no longer receives new versions. If your project still uses the old setup:
+1. In **Project Settings → Package Manager → Scoped Registries**, remove the registry with the URL `https://gitlab.com/api/v4/projects/79764325/packages/npm/`
+2. If you installed by git URL, remove `com.tomasgut.customui` in Package Manager
+3. Follow the [setup](#setup-recommended-package-registry) steps above
+
+### Alternative: git URL
+
+If you cannot add a scoped registry, install via **+ → Install package from git URL…**, with the release tag at the end:
+- `https://github.com/TomasGut/customui.git#1.6.0`
+
+This installs a single fixed release: Package Manager cannot show other versions or offer updates. To change version, replace the tag (e.g. `#1.0.0` for Unity 6000.0).
 
 ---
 
@@ -1108,7 +1162,7 @@ None - custom property attribute and editor drawer
 Unity's default array and list inspector wraps the collection in a framed box with a separate header and footer, and removes only the selected element through the footer button. `InlineListAttribute` draws the collection inline at full inspector width, keeps the familiar editing tools and puts the remove button next to each element, so deleting one entry is a single click.
 
 #### Key Features
-- **Collection-level attribute** - derives from `PropertyAttribute` with `applyToCollection: true`, so the drawer receives the whole list/array, not each element
+- **Collection-level attribute** - derives from `PropertyCollectionAttribute`, so the drawer receives the whole list/array, not each element
 - **Collapse/expand** - header foldout bound to the collection's expanded state
 - **Fast count change** - size field in the header; it is delayed, so typing `100` resizes once on confirm
 - **Reorder** - drag handle on each element
@@ -1143,45 +1197,6 @@ private CustomInteractableTargetsStyles[] targetsStyles;
 ```
 
 **Reference:** See `Examples/Scripts/InlineListExample.cs`.
-
----
-
-### Inline Dictionary Attribute
-
-#### Original
-None - custom property attribute and editor drawer
-
-#### Premise
-Since Unity 6000.6, `Dictionary<TKey, TValue>` fields can be serialized directly, and the inspector draws them as a boxed two-column table. `InlineDictionaryAttribute` draws the dictionary like [Inline List Attribute](#inline-list-attribute): inline, at full inspector width, with each entry as a single `key | value` row and no "Element X" label.
-
-#### Key Features
-- **Same editing tools as `InlineList`** - collapse/expand, delayed size field, `-` button on every row and `+` button below the last one
-- **Add copies the last entry** - like Unity's default, so the new row starts with a duplicate key until you change it
-- **No reorder handles** - order has no meaning in a dictionary, and reordering would change which duplicate wins
-- **Ignored entry markers** - duplicate and null keys get a warning icon with a tooltip, since Unity ignores those entries at runtime (only the first occurrence of a key is kept). Markers are skipped while several objects are selected
-- **Sorted by key** - rows are shown in ascending key order, the same as Unity's built-in view; only the display is sorted, the stored order is unchanged. Re-sorting waits until you finish typing, so the edited row doesn't jump
-- **Order fallback** - sorting uses Unity's internal API; if a Unity update changes it, or while several objects are selected, rows are shown in stored order
-- **Struct values** - expand inside the value column
-- **`[DictionaryDisplay]` has no effect** - it only configures Unity's built-in dictionary drawer
-- **Cannot be stacked with other drawer attributes** - Unity runs only one drawer per field
-- **Not applied by custom editors that don't draw the field through `PropertyField`** or the default inspector
-
-#### Variables
-- **keyWidthRatio** *(constructor argument)* - Optional. Share of the row width given to the key column. Default `0.35`, clamped to `0.1`-`0.9`
-
-#### Implementation
-
-**Plain inline dictionary**:
-```csharp
-[SerializeField, InlineDictionary]
-private Dictionary<uint, string> names = new Dictionary<uint, string>();
-```
-
-**Wider key column** - useful when keys are long or values are structs:
-```csharp
-[SerializeField, InlineDictionary(0.5f)]
-private Dictionary<string, ItemData> items = new Dictionary<string, ItemData>();
-```
 
 ---
 
