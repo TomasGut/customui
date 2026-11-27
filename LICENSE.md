@@ -57,7 +57,7 @@ Large Developers may NOT use the Package for Commercial Use without
 first obtaining explicit written approval from Tomas Gut.
 
 To request a commercial license, contact:
-  tomas.j.gut@gmail.com
+  email@tomasgut.com
 
 Non-commercial evaluation and internal testing by Large Developers is
 permitted without approval, provided the Package is not included in any
@@ -120,4 +120,4 @@ For commercial licensing inquiries, permissions beyond this License, or
 any questions, contact:
 
   Tomas Gut
-  tomas.j.gut@gmail.com
+  email@tomasgut.com
